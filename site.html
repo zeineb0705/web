@@ -3,122 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESEN Business Platform</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>ESEN Business</title>
     <link rel="stylesheet" href="style.css">
-</head>
+   <!-- mettre les icones-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>       
 <body>
-    <!-- Header ESEN -->
-    <header class="esen-header">
-        <div class="esen-logo">
-            <div class="logo-circle">ESEN</div>
-            <div class="esen-text">
-                <h1 class="esen-title">École Supérieure de l'Économie Numérique</h1>
-                <p class="esen-subtitle">المدرسة العليا للاقتصاد الرقمي</p>
-            </div>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="logo_ esen.jpg" alt="ESEN Logo" width="150" height="60" class="esen-logo">
         </div>
-        <div class="user-menu">
-            <div class="user-info" id="userInfo">
-                <i class="fas fa-user-circle"></i>
-                <span>Non connecté</span>
-            </div>
-            <button class="login-btn" id="loginBtn">
-                <i class="fas fa-sign-in-alt"></i> Connexion
+        <div class="nav-links">
+            <a href="#" class="active" onclick="showPage('home')">
+                <i class="fas fa-home"></i> Accueil
+            </a>
+            <a href="#" onclick="showPage('categories')">
+                <i class="fas fa-th-large"></i> Catégories
+            </a>
+            <a href="#" onclick="showModal('login')" id="account-link">
+                <i class="fas fa-user"></i> Mon Compte
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="user-display" style="display:none;">
+                <i class="fas fa-user-circle"></i> <span id="username"></span>
+            </span>
+            <button class="btn-sell" onclick="showModal('add-product')">
+                <i class="fas fa-plus-circle"></i> Exposer vos créations
             </button>
         </div>
-    </header>
-    <main class="main-container">
-        <div class="overlay">
-            <!-- Welcome Section -->
-            <div class="welcome-section">
-                <h2><i class="fas fa-store"></i> Bienvenue dans votre Small Business</h2>
-                <p class="subtitle">Plateforme de gestion et partage de produits - ESEN Edition</p>
-                <p>Choisissez votre activité ou ajoutez la vôtre :</p>
-            </div>
-            <div class="buttons-section">
-                <h3><i class="fas fa-th-large"></i> Activités disponibles</h3>
-                <div class="buttons" id="businessButtons">
-                    <!-- Buttons will be added by JavaScript -->
-                </div>
-            </div>
-            <!-- Add New Business -->
-            <div class="add-section">
-                <h3><i class="fas fa-plus-circle"></i> Ajouter une nouvelle activité</h3>
-                <div class="add-form">
-                    <input type="text" id="newBusiness" placeholder="Nom de votre business">
-                    <button id="addBtn">
-                        <i class="fas fa-plus"></i> Ajouter
+    </nav>
+
+    <div id="home-page" class="page active">
+        <div class="hero">
+            <video autoplay muted loop playsinline>
+                <source src="C:\Users\zeineb kaaniche\Desktop\Project-Web\Background.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1><i class="fas fa-lightbulb"></i> Découvrez les projets étudiants</h1>
+                <p>Plateforme des petits projets étudiants</p>
+                <div class="hero-buttons">
+                    <button onclick="showPage('categories')">
+                        <i class="fas fa-compass"></i> Explorer
                     </button>
-                </div>
-            </div>
-            <!-- Products Management (Hidden by default) -->
-            <div class="products-section" id="productsSection">
-                <h3><i class="fas fa-box-open"></i> Gestion des produits</h3>
-                <div class="current-business" id="currentBusiness">
-                    <p>Activité : <span id="selectedActivity">Aucune sélectionnée</span></p>
-                </div>
-                <div class="products-container">
-                    <!-- Add Product Form -->
-                    <div class="add-product-form">
-                        <h4><i class="fas fa-plus-square"></i> Ajouter un produit</h4>
-                        <div class="form-group">
-                            <input type="text" id="productName" placeholder="Nom du produit">
-                            <input type="text" id="productPrice" placeholder="Prix (د.ت)">
-                            <button id="addProductBtn">
-                                <i class="fas fa-save"></i> Enregistrer le produit
-                            </button>
-                        </div>
-                    </div> 
-                    <!-- Products List -->
-                    <div class="products-list" id="productsList">
-                        <h4><i class="fas fa-list"></i> Produits enregistrés</h4>
-                        <div class="empty-products" id="emptyProducts">
-                            <i class="fas fa-box-open"></i>
-                            <p>Aucun produit ajouté pour cette activité</p>
-                        </div>
-                    </div>
+                    <button onclick="showModal('add-product')">
+                        <i class="fas fa-rocket"></i> Exposez vos créations
+                    </button>
                 </div>
             </div>
         </div>
-    </main>
-    <!-- Login Modal -->
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3><i class="fas fa-lock"></i> Connexion à votre espace</h3>
-                <button class="close-btn" id="closeModal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p>Connectez-vous pour gérer et partager vos produits</p>
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label for="email"><i class="fas fa-envelope"></i> Adresse email</label>
-                        <input type="email" id="email" placeholder="votre@email.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="password"><i class="fas fa-key"></i> Mot de passe</label>
-                        <input type="password" id="password" placeholder="Votre mot de passe" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="businessName"><i class="fas fa-store"></i> Nom de votre business</label>
-                        <input type="text" id="businessName" placeholder="Nom de votre entreprise">
-                    </div>
-                    <button type="submit" class="submit-btn">
-                        <i class="fas fa-sign-in-alt"></i> Se connecter
-                    </button>
-                </form>
-                <div class="demo-credentials">
-                    <p><strong>Compte démo :</strong> demo@esen.com / password123</p>
+
+        <div class="section">
+            <h2><i class="fas fa-star"></i> Catégories populaires</h2>
+            <div id="categories-list" class="grid"></div>
+        </div>
+    </div>
+
+    <div id="categories-page" class="page">
+        <h1><i class="fas fa-th-large"></i> Toutes les catégories</h1>
+        <div id="all-categories" class="grid"></div>
+    </div>
+
+    <div id="category-page" class="page">
+        <div class="breadcrumb">
+            <span onclick="showPage('home')"><i class="fas fa-home"></i> Accueil</span> >
+            <span onclick="showPage('categories')"><i class="fas fa-th-large"></i> Catégories</span> >
+            <span id="cat-name"><i class="fas fa-folder"></i> Catégorie</span>
+        </div>
+        <h1 id="category-title"><i class="fas fa-folder-open"></i> Catégorie</h1>
+        <div id="category-products" class="grid"></div>
+    </div>
+
+     <!-- systéme de connexion -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-sign-in-alt"></i> Connexion</h3>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="nom.prenom@esen.tn" required>
                 </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Mot de passe" required>
+                </div>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+     <!-- ajouter du produit -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-plus-circle"></i> Ajouter un produit</h3>
+            <form id="product-form">
+                <div class="input-group">
+                    <i class="fas fa-tag"></i>
+                    <input type="text" id="product-name" placeholder="Nom du produit" required>
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-instagram"></i>
+                    <input type="url" id="product-instagram" placeholder="https://instagram.com/..." required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-image"></i>
+                    <input type="file" id="product-image" accept="image/*" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-align-left"></i>
+                    <textarea id="product-description" placeholder="Description"></textarea>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-folder"></i>
+                    <select id="category-select">
+                        <option value="">Choisir une catégorie</option>
+                    </select>
+                </div>
+                <button type="submit">
+                    <i class="fas fa-check"></i> Ajouter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- supprimer un produit -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-trash-alt"></i> Supprimer un produit</h3>
+            <p>Sélectionnez le produit que vous souhaitez supprimer :</p>
+            
+            <div class="product-list" id="product-list">
+                <!-- Les produits seront chargés ici dynamiquement -->
+            </div>
+            
+            <div id="selected-product-info">
+                <!-- Les informations du produit sélectionné apparaîtront ici -->
+            </div>
+            
+            <div class="modal-buttons">
+                <button type="button" class="btn-cancel" onclick="hideModals()">
+                    <i class="fas fa-times"></i> Annuler
+                </button>
+                <button type="button" class="btn-delete" onclick="deleteSelectedProduct()" id="delete-btn" disabled>
+                    <i class="fas fa-trash"></i> Supprimer
+                </button>
             </div>
         </div>
     </div>
-    <!-- Footer -->
-    <footer class="esen-footer">
-        <p>© 2026 ESEN - École Supérieure de l'Économie Numérique. Tous droits réservés.</p>
-        <p class="footer-arabic">المدرسة العليا للاقتصاد الرقمي</p>
+
+    <footer>
+        <div class="footer-content">
+            <div class="esen-info">
+                <div class="footer-text">
+                    <p><i class="fas fa-copyright"></i> ESEN Business © 2026</p>
+                    <p><i class="fas fa-graduation-cap"></i> École Supérieure de l'Économie Numérique</p>
+                    <p class="arabic"><i class="fas fa-language"></i> المدرسة العليا للاقتصاد الرقمي</p>
+                </div>
+            </div>
+            <div class="team-members">
+                <h4><i class="fas fa-users"></i> Site réalisé par:</h4>
+                <p>Kaaniche zeineb EB G1 - Bouguerra Farah EB G1 - Kefi Mariem EB G1 - Souayah Ranim EB G1</p>
+            </div>
+        </div>
     </footer>
-    <!-- Photo Modal will be added by JavaScript -->
+
     <script src="script.js"></script>
 </body>
 </html>
